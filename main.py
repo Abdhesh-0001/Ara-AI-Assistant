@@ -10,5 +10,5 @@ def health():
 def get_item(item_id: int, verbose: bool = False):
     response = {"item_id": item_id}
     if verbose:
-        response["message"] = "Verbose mode is on"
+        response["message"] = "Verbose mode is off"
     return response
