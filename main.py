@@ -12,3 +12,12 @@ def get_item(item_id: int, verbose: bool = False):
     if verbose:
         response["message"] = "Verbose mode is off"
     return response
+
+from sqlalchemy import text
+from db import engine
+
+@app.get("/db-check")
+def db_check():
+    with engine.connect() as conn:
+        version = conn.execute(text("SELECT version()")).scalar()
+    return {"database": "connected", "version": version}
