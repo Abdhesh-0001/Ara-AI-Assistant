@@ -1,0 +1,16 @@
+from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
+from db import engine
+from models import User
+
+with Session(engine) as session:
+    session.add(User(email="a@test.com", name="First"))
+    session.commit()
+
+try:
+    with Session(engine) as session:
+        session.add(User(email="a@test.com", name="Second"))
+        session.commit()
+    print("No error. That's unexpected.")
+except IntegrityError as e:
+    print("Blocked as expected:", type(e).__name__)
