@@ -4,7 +4,7 @@ from db import engine
 from models import User
 
 with Session(engine) as session:
-    session.add(User(email="a@test.com", name="First"))
+    session.add(User(email="bar@test.com", name="First"))
     session.commit()
 
 try:
