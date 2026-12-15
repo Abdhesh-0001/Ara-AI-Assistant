@@ -11,6 +11,6 @@ try:
     with Session(engine) as session:
         session.add(User(email="Abd@test.com", name="Second"))
         session.commit()
-    print("No error. That's unexpected.")
+    print("Successful. That's unexpected.")
 except IntegrityError as e:
     print("Blocked as expected:", type(e).__name__)
