@@ -9,7 +9,7 @@ with Session(engine) as session:
 
 try:
     with Session(engine) as session:
-        session.add(User(email="a@test.com", name="Second"))
+        session.add(User(email="Abd@test.com", name="Second"))
         session.commit()
     print("No error. That's unexpected.")
 except IntegrityError as e:
