@@ -1,4 +1,4 @@
-"""add phone to users
+"""add phone1 to users
 
 Revision ID: f58539f7a051
 Revises: 4f4407045f87
